@@ -12,10 +12,10 @@
   border-bottom: var(--border-width) solid var(--color-border-subtle);
 }
 
-/* Every tab keeps one box whatever is selected: the selected one only changes its colors. */
+/* Every tab keeps one box whatever is selected: the selected one only changes its colors.
+ * The minimum width is left at auto, the label's width: a label wider than its share widens its tab, and the others share the rest. */
 .cpds-tabs__tab {
   flex: 1 1 0;
-  min-width: 0;
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border: 0;

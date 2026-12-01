@@ -12,10 +12,10 @@
   border-bottom: var(--border-width) solid var(--color-border-subtle);
 }
 
-/* Every tab keeps one box whatever is selected: the selected one only changes its colors. */
+/* Every tab keeps one box whatever is selected: the selected one only changes its colors.
+ * The minimum width is left at auto, the label's width: a label wider than its share widens its tab, and the others share the rest. */
 .cpds-tabs__tab {
   flex: 1 1 0;
-  min-width: 0;
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border: 0;
@@ -40,6 +40,21 @@
 .cpds-tabs__tab:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+/* A label is drawn in a box of its own: a label wider than its tab is clipped there and ends with an ellipsis. */
+.cpds-tabs__label {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+/* When the labels cannot all fit the list, the tabs may shrink below their labels. */
+.cpds-tabs__list[data-narrow] .cpds-tabs__tab {
+  min-width: 0;
 }
 
 /* The selected tab's own underline stays transparent: the list's one underline is drawn under it. */

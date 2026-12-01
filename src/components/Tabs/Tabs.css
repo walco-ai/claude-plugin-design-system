@@ -42,6 +42,21 @@
   outline-offset: calc(var(--focus-ring-width) * -1);
 }
 
+/* A label is drawn in a box of its own: a label wider than its tab is clipped there and ends with an ellipsis. */
+.cpds-tabs__label {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+/* When the labels cannot all fit the list, the tabs may shrink below their labels. */
+.cpds-tabs__list[data-narrow] .cpds-tabs__tab {
+  min-width: 0;
+}
+
 /* The selected tab's own underline stays transparent: the list's one underline is drawn under it. */
 .cpds-tabs__tab[aria-selected="true"] {
   color: var(--color-accent-text);

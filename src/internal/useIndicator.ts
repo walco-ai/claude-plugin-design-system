@@ -5,9 +5,9 @@ import { type RefObject, useLayoutEffect, useRef } from "react";
  * properties --cpds-indicator-x, -y, -w and -h, so that one block drawn by the container can sit behind it.
  * The container must be the offset parent of the element. It gets `data-indicator-ready` one frame after its first
  * measure, so that the block is placed at once on the first render and slides only afterwards. A change of width
- * measures again.
+ * measures again, and so does a change of any of the dependencies.
  */
-export function useIndicator(container: RefObject<HTMLElement | null>, selector: string, dependency: unknown) {
+export function useIndicator(container: RefObject<HTMLElement | null>, selector: string, ...dependencies: unknown[]) {
   const ready = useRef(false);
   useLayoutEffect(() => {
     const host = container.current;
@@ -34,5 +34,5 @@ export function useIndicator(container: RefObject<HTMLElement | null>, selector:
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [container, selector, dependency]);
+  }, [container, selector, ...dependencies]);
 }

@@ -1,0 +1,45 @@
+.cpds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border: var(--border-width) solid;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-control);
+}
+
+.cpds-chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The remove button takes the chip's text color, at rest and on hover. */
+.cpds-chip__remove.cpds-icon-button,
+.cpds-chip__remove.cpds-icon-button:hover:not(:disabled) {
+  flex: none;
+  border-radius: var(--radius-pill);
+  color: inherit;
+}
+
+.cpds-chip--accent {
+  border-color: var(--color-accent-border);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-text);
+}
+
+.cpds-chip--neutral {
+  border-color: transparent;
+  background-color: var(--color-neutral-bg);
+  color: var(--color-neutral-text);
+}
+
+.cpds-chip--outline {
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}

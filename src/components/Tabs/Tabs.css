@@ -110,3 +110,14 @@
     opacity var(--duration-fast) var(--easing-standard),
     visibility 0s;
 }
+
+/* Only the selected panel is rendered: it is mounted afresh at each switch and fades in. */
+.cpds-tabs__panels[data-render="selected"] > .cpds-tabs__panel[data-active] {
+  animation: cpds-tabs-panel-in var(--duration-fast) var(--easing-standard);
+}
+
+@keyframes cpds-tabs-panel-in {
+  from {
+    opacity: 0;
+  }
+}

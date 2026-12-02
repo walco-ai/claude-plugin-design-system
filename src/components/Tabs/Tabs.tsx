@@ -11,6 +11,11 @@ export interface TabsProps<T extends string> {
   label: string;
   /** One panel per tab, keyed by the tab's id. */
   panels: Readonly<Record<T, ReactNode>>;
+  /**
+   * Which panels are rendered. `all`, the default: every panel stays laid out, so the panels keep the tallest one's
+   * height. `selected`: only the selected panel is rendered, and the panels take its height.
+   */
+  render?: "all" | "selected";
   className?: string;
 }
 
@@ -39,10 +44,11 @@ function fitLabels(list: HTMLElement) {
 }
 
 /**
- * Tabs sharing the full width over panels drawn in one grid cell: only the selected panel shows, the others stay laid
- * out but hidden and inert, so the cell keeps the tallest panel's height and switching moves nothing below.
+ * Tabs sharing the full width over their panels. With every panel rendered, the panels share one grid cell: only the
+ * selected one shows, the others stay laid out but hidden and inert, so the cell keeps the tallest panel's height and
+ * switching moves nothing below. With the selected panel only, the others are not rendered at all.
  */
-export function Tabs<T extends string>({ tabs, value, onChange, label, panels, className }: TabsProps<T>) {
+export function Tabs<T extends string>({ tabs, value, onChange, label, panels, render = "all", className }: TabsProps<T>) {
   const prefix = useId();
   const list = useRef<HTMLDivElement>(null);
   // Declared before the indicator: the labels are fitted before the underline is placed on the tabs they set.
@@ -81,7 +87,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, panels, c
             id={`${prefix}-tab-${tab.id}`}
             className="cpds-tabs__tab"
             aria-selected={tab.id === value}
-            aria-controls={`${prefix}-panel-${tab.id}`}
+            aria-controls={render === "all" || tab.id === value ? `${prefix}-panel-${tab.id}` : undefined}
             tabIndex={tab.id === value ? 0 : -1}
             onClick={() => {
               onChange(tab.id);
@@ -94,8 +100,8 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, panels, c
           </button>
         ))}
       </div>
-      <div className="cpds-tabs__panels">
-        {tabs.map((tab) => (
+      <div className="cpds-tabs__panels" data-render={render}>
+        {tabs.filter((tab) => render === "all" || tab.id === value).map((tab) => (
           <div
             key={tab.id}
             role="tabpanel"

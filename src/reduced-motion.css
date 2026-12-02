@@ -60,7 +60,8 @@
   .cpds-field__error--leaving,
   .cpds-live--live .cpds-live__dot,
   .cpds-pulse-a,
-  .cpds-pulse-b {
+  .cpds-pulse-b,
+  .cpds-tabs__panels[data-render="selected"] > .cpds-tabs__panel[data-active] {
     animation: none;
   }
 }

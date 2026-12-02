@@ -12,18 +12,21 @@ export {
   iconCircleCheck,
   iconClock,
   iconCopy,
+  iconCrosshair,
   iconDiagram,
   iconExternalLink,
   iconHistory,
   iconInfo,
   iconLoader,
   iconMessage,
+  iconMicrophone,
   iconNotepad,
   iconPencil,
   iconPlus,
   iconRefresh,
   iconSearch,
   iconSend,
+  iconStop,
   iconTriangleAlert,
   iconX,
 } from "./components/Icon/icons";
@@ -47,6 +50,7 @@ export { VisuallyHidden, type VisuallyHiddenProps } from "./components/VisuallyH
 export { StatusDot, type DotStatus, type StatusDotProps } from "./components/StatusDot/StatusDot";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar/ProgressBar";
 export { FilterChip, type FilterChipProps } from "./components/FilterChip/FilterChip";
+export { Chip, type ChipProps, type ChipTone } from "./components/Chip/Chip";
 export { SegmentedControl, type SegmentedControlProps, type SwitchOption } from "./components/SegmentedControl/SegmentedControl";
 export { Tabs, type TabsProps } from "./components/Tabs/Tabs";
 export { ScrollArea, type ScrollAreaProps, type ScrollAxis } from "./components/ScrollArea/ScrollArea";

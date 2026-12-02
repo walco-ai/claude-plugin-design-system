@@ -81,6 +81,40 @@
   --palette-red-700: #a12c22;
   --palette-red-950: #3b1714;
 
+  /* Chart series: hues after the Okabe-Ito set, so that neighbouring series stay apart for the common colour-vision deficiencies */
+  --palette-chart-blue-150: #a7d6ff;
+  --palette-chart-blue-350: #60b0ff;
+  --palette-chart-blue-600: #2b7ec9;
+  --palette-chart-blue-800: #255079;
+  --palette-chart-orange-150: #fbc599;
+  --palette-chart-orange-350: #ea9344;
+  --palette-chart-orange-600: #b46200;
+  --palette-chart-orange-800: #6e4116;
+  --palette-chart-green-150: #9ce3c3;
+  --palette-chart-green-350: #37c695;
+  --palette-chart-green-600: #009365;
+  --palette-chart-green-800: #0b5b41;
+  --palette-chart-vermilion-150: #ffbeac;
+  --palette-chart-vermilion-350: #f5886c;
+  --palette-chart-vermilion-600: #be563d;
+  --palette-chart-vermilion-800: #743a2c;
+  --palette-chart-sky-150: #93ddfb;
+  --palette-chart-sky-350: #02bced;
+  --palette-chart-sky-600: #0089b8;
+  --palette-chart-sky-800: #00566f;
+  --palette-chart-pink-150: #f7bce2;
+  --palette-chart-pink-350: #e486c6;
+  --palette-chart-pink-600: #af5594;
+  --palette-chart-pink-800: #6b395b;
+  --palette-chart-yellow-150: #e2d191;
+  --palette-chart-yellow-350: #c7a92a;
+  --palette-chart-yellow-600: #957700;
+  --palette-chart-yellow-800: #5c4c05;
+  --palette-chart-violet-150: #d0c8ff;
+  --palette-chart-violet-350: #aa9afc;
+  --palette-chart-violet-600: #7b69c6;
+  --palette-chart-violet-800: #4d4477;
+
   /* Type */
   --palette-font-plex-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --palette-font-plex-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -177,6 +211,24 @@
   --color-danger-bg: light-dark(var(--palette-red-100), var(--palette-red-950));
   --color-danger-text: light-dark(var(--palette-red-700), var(--palette-red-300));
   --color-danger-border: light-dark(var(--palette-red-700), var(--palette-red-500));
+
+  /* Chart series: one distinct color per series, in this order; the subtle variant draws a value still in progress */
+  --color-series-1: light-dark(var(--palette-chart-blue-600), var(--palette-chart-blue-350));
+  --color-series-1-subtle: light-dark(var(--palette-chart-blue-150), var(--palette-chart-blue-800));
+  --color-series-2: light-dark(var(--palette-chart-orange-600), var(--palette-chart-orange-350));
+  --color-series-2-subtle: light-dark(var(--palette-chart-orange-150), var(--palette-chart-orange-800));
+  --color-series-3: light-dark(var(--palette-chart-green-600), var(--palette-chart-green-350));
+  --color-series-3-subtle: light-dark(var(--palette-chart-green-150), var(--palette-chart-green-800));
+  --color-series-4: light-dark(var(--palette-chart-vermilion-600), var(--palette-chart-vermilion-350));
+  --color-series-4-subtle: light-dark(var(--palette-chart-vermilion-150), var(--palette-chart-vermilion-800));
+  --color-series-5: light-dark(var(--palette-chart-sky-600), var(--palette-chart-sky-350));
+  --color-series-5-subtle: light-dark(var(--palette-chart-sky-150), var(--palette-chart-sky-800));
+  --color-series-6: light-dark(var(--palette-chart-pink-600), var(--palette-chart-pink-350));
+  --color-series-6-subtle: light-dark(var(--palette-chart-pink-150), var(--palette-chart-pink-800));
+  --color-series-7: light-dark(var(--palette-chart-yellow-600), var(--palette-chart-yellow-350));
+  --color-series-7-subtle: light-dark(var(--palette-chart-yellow-150), var(--palette-chart-yellow-800));
+  --color-series-8: light-dark(var(--palette-chart-violet-600), var(--palette-chart-violet-350));
+  --color-series-8-subtle: light-dark(var(--palette-chart-violet-150), var(--palette-chart-violet-800));
 }
 
 :root {

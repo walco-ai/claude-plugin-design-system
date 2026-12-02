@@ -22,6 +22,7 @@
 @import "./components/StatusDot/StatusDot.css";
 @import "./components/ProgressBar/ProgressBar.css";
 @import "./components/FilterChip/FilterChip.css";
+@import "./components/Chip/Chip.css";
 @import "./components/SegmentedControl/SegmentedControl.css";
 @import "./components/Tabs/Tabs.css";
 @import "./components/ScrollArea/ScrollArea.css";
